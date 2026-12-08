@@ -123,6 +123,38 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .portrait {
+      width: 146px;
+      height: 146px;
+      flex: 0 0 146px;
+      padding: 5px;
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 0 0 5px rgba(79, 168, 159, .12), 0 8px 24px rgba(0, 0, 0, .28);
+      overflow: hidden;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
     .cv-hero h1 {
       font-size: 2.1rem;
       margin-bottom: 4px;
@@ -172,6 +204,11 @@
       flex-shrink: 0;
     }
 
+    .contact-url {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     /* ---------- Secciones ---------- */
     section {
       padding: 30px 0;
@@ -199,6 +236,11 @@
 
     .entry {
       margin-bottom: 20px;
+    }
+
+    .education-extra {
+      color: var(--text-muted);
+      font-size: 0.82rem;
     }
 
     .entry:last-child {
@@ -343,17 +385,6 @@
       gap: 7px;
     }
 
-    .chip .lvl {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-    }
-
-    .chip.learning .lvl {
-      background: var(--accent);
-    }
-
     .lang-row {
       display: flex;
       gap: 28px;
@@ -384,6 +415,18 @@
     }
 
     @media (max-width: 640px) {
+      .hero-content {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 16px;
+      }
+
+      .portrait {
+        width: 112px;
+        height: 112px;
+        flex-basis: 112px;
+      }
+
       .cv-hero h1 {
         font-size: 1.7rem;
       }
@@ -436,104 +479,121 @@
       }
 
       .cv-hero {
-        padding: 0 0 8pt;
+        padding: 0 0 12pt;
+      }
+
+      .hero-content {
+        gap: 12pt;
+      }
+
+      .portrait {
+        width: 70pt;
+        height: 70pt;
+        flex-basis: 70pt;
+        padding: 3pt;
+        box-shadow: none;
       }
 
       .cv-hero h1 {
-        font-size: 22pt;
+        font-size: 20pt;
         margin-bottom: 1pt;
       }
 
       .cv-hero .role {
-        font-size: 11pt;
+        font-size: 9.5pt;
         margin-bottom: 2pt;
       }
 
       .cv-hero .where {
-        font-size: 9pt;
-        margin-bottom: 7pt;
-      }
-
-      .contact-row {
-        gap: 5pt;
-      }
-
-      .contact-pill {
-        font-size: 8pt;
-        padding: 3pt 8pt;
-      }
-
-      .contact-pill svg {
-        width: 10px;
-        height: 10px;
-      }
-
-      section {
-        padding: 9pt 0;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      h2.eyebrow {
-        font-size: 8pt;
+        font-size: 8.5pt;
         margin-bottom: 5pt;
       }
 
+      .contact-row {
+        gap: 3pt 5pt;
+      }
+
+      .contact-pill {
+        font-size: 8.5pt;
+        padding: 2pt 5pt;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-pill svg {
+        display: none;
+      }
+
+      section {
+        padding: 12pt 0;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      h2.eyebrow {
+        font-size: 8.5pt;
+        margin-bottom: 6pt;
+      }
+
       .profile-text {
-        font-size: 9.5pt;
+        font-size: 9pt;
       }
 
       .entry {
-        margin-bottom: 7pt;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        margin-bottom: 3pt;
+        break-inside: auto;
+        page-break-inside: auto;
       }
 
       .entry-title {
-        font-size: 10pt;
+        font-size: 9pt;
       }
 
-      .entry-sub {
+      .entry-sub,
+      .education-extra {
         font-size: 9pt;
       }
 
       .entry-date {
-        font-size: 8pt;
-        padding: 1pt 7pt;
+        font-size: 8.5pt;
+        padding: 1pt 5pt;
       }
 
       .entry ul {
-        margin-top: 2pt;
+        margin-top: 0;
       }
 
       .entry ul li {
         font-size: 9pt;
-        padding: 1pt 0;
+        padding: 0;
       }
 
       .project-box {
-        padding: 9pt 11pt;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        padding: 4pt 8pt;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .project-box .entry-head {
+        margin-bottom: 2pt;
       }
 
       .project-box p {
         font-size: 9pt;
-        margin-bottom: 3pt;
+        margin-bottom: 1pt;
       }
 
       .tag-row {
-        margin: 5pt 0;
-        gap: 5pt;
+        margin: 2pt 0;
+        gap: 3pt;
       }
 
       .tag {
-        font-size: 8pt;
-        padding: 1pt 7pt;
+        font-size: 8.5pt;
+        padding: 1pt 5pt;
       }
 
       .project-links {
-        gap: 14pt;
+        gap: 3pt 10pt;
       }
 
       .project-links a {
@@ -541,31 +601,35 @@
       }
 
       .stack-group {
-        margin-bottom: 5pt;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        display: grid;
+        grid-template-columns: 130pt minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: 8pt;
+        margin-bottom: 1pt;
+        break-inside: auto;
+        page-break-inside: auto;
       }
 
       .stack-group h3 {
-        font-size: 8pt;
-        margin-bottom: 3pt;
+        font-size: 8.5pt;
+        margin-bottom: 0;
       }
 
       .chips {
-        gap: 5pt;
+        gap: 3pt;
       }
 
       .chip {
         font-size: 8.5pt;
-        padding: 2pt 8pt;
+        padding: 1pt 6pt;
       }
 
       .lang-row {
-        gap: 22pt;
+        gap: 16pt;
       }
 
       .lang-name {
-        font-size: 9.5pt;
+        font-size: 8.5pt;
       }
 
       .lang-level {
@@ -592,39 +656,44 @@
   </header>
 
   <div class="cv-hero">
-    <div class="wrap">
-      <h1>Bryan Avila</h1>
-      <p class="role">Estudiante de DAW · Desarrollo backend (PHP, MySQL, Java)</p>
-      <p class="where">Valencia, España · Disponible para prácticas y primer empleo</p>
-      <div class="contact-row">
-        <a class="contact-pill" href="mailto:bryavila01@outlook.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 4h16v16H4z" />
-            <path d="M4 6l8 7 8-7" />
-          </svg>
-          Correo electrónico
-        </a>
-        <a class="contact-pill" href="https://www.linkedin.com/in/bryan-avila-12105b347/" target="_blank"
-          rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
-          </svg>
-          LinkedIn
-        </a>
-        <a class="contact-pill" href="https://github.com/BAAC007" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.94c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.58 2.34 1.12 2.91.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 015.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z" />
-          </svg>
-          GitHub
-        </a>
-        <a class="contact-pill" href="https://baac007.github.io/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z" />
-          </svg>
-          Portfolio
-        </a>
+    <div class="wrap hero-content">
+      <div class="hero-copy">
+        <h1>Bryan Avila</h1>
+        <p class="role">Estudiante de DAW · Desarrollo backend (PHP, MySQL, Java)</p>
+        <p class="where">Valencia, España · Disponible para prácticas y primer empleo</p>
+        <div class="contact-row">
+          <a class="contact-pill" href="mailto:bryavila01@outlook.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16v16H4z" />
+              <path d="M4 6l8 7 8-7" />
+            </svg>
+            <span class="contact-url">bryavila01@outlook.com</span>
+          </a>
+          <a class="contact-pill" href="https://www.linkedin.com/in/bryan-avila-12105b347/" target="_blank"
+            rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
+            </svg>
+            <span class="contact-url">linkedin.com/in/bryan-avila-12105b347/</span>
+          </a>
+          <a class="contact-pill" href="https://github.com/BAAC007" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.94c-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.58 2.34 1.12 2.91.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.36 9.36 0 015.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z" />
+            </svg>
+            <span class="contact-url">github.com/BAAC007</span>
+          </a>
+          <a class="contact-pill" href="https://baac007.github.io/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z" />
+            </svg>
+            <span class="contact-url">baac007.github.io</span>
+          </a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="1000140751.png" alt="Foto de Bryan Avila">
       </div>
     </div>
   </div>
@@ -634,12 +703,9 @@
     <section>
       <h2 class="eyebrow">Perfil</h2>
       <p class="profile-text">
-        Estudiante de segundo curso de Desarrollo de Aplicaciones Web con interés en el desarrollo backend y la
-        seguridad. Construí y desplegué una plataforma de gestión para un concesionario con PHP, MySQL y Docker,
-        con autenticación, contraseñas con hash y configuración sensible en variables de entorno. Realicé 262 horas
-        de prácticas en una empresa de marketing digital. Ahora estoy desarrollando mis conocimientos de Java y Spring
-        Boot
-        para trabajar en backend.
+        Estudiante de 2.º de DAW orientado al desarrollo backend junior. Construí y desplegué Avla-AutosGestor, una
+        plataforma de gestión para concesionario con PHP, MySQL y Docker. Me interesa la seguridad; el proyecto incluye
+        autenticación, contraseñas con hash y configuración sensible en variables de entorno.
       </p>
     </section>
 
@@ -647,16 +713,16 @@
       <h2 class="eyebrow">Proyecto destacado</h2>
       <div class="project-box">
         <div class="entry-head">
-          <span class="entry-title">Avila-AutosGestor</span>
+          <span class="entry-title">Avla-AutosGestor</span>
           <span class="entry-date">Proyecto final de 1.º DAW · en producción</span>
         </div>
         <p>Plataforma web de gestión para un concesionario de coches, con área de usuario y panel de administración.</p>
         <div class="entry">
           <ul>
-            <li>Panel de administración con CRUD completo sobre el catálogo de vehículos</li>
-            <li>Registro e inicio de sesión de usuarios, con edición de perfil</li>
-            <li>Contraseñas protegidas con hash y configuración sensible en variables de entorno</li>
-            <li>Contenedor Docker y despliegue público en Render</li>
+            <li>Implementé operaciones CRUD completas sobre el catálogo de vehículos desde el panel de administración.</li>
+            <li>Desarrollé el registro, el inicio de sesión y la edición del perfil de usuario.</li>
+            <li>Protegí las contraseñas mediante hash y externalicé la configuración sensible a variables de entorno.</li>
+            <li>Preparé la aplicación en un contenedor Docker y la desplegué en Render.</li>
           </ul>
         </div>
         <div class="tag-row">
@@ -681,33 +747,32 @@
       <div class="stack-group">
         <h3>Backend</h3>
         <div class="chips">
-          <span class="chip"><span class="lvl"></span>PHP</span>
-          <span class="chip"><span class="lvl"></span>MySQL</span>
-          <span class="chip learning"><span class="lvl"></span>Java y Spring Boot (en aprendizaje)</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">Java y Spring Boot (en aprendizaje)</span>
         </div>
       </div>
       <div class="stack-group">
         <h3>Frontend</h3>
         <div class="chips">
-          <span class="chip"><span class="lvl"></span>HTML5</span>
-          <span class="chip"><span class="lvl"></span>CSS3</span>
-          <span class="chip"><span class="lvl"></span>JavaScript</span>
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JavaScript</span>
         </div>
       </div>
       <div class="stack-group">
         <h3>Herramientas y despliegue</h3>
         <div class="chips">
-          <span class="chip"><span class="lvl"></span>Git y GitHub</span>
-          <span class="chip"><span class="lvl"></span>Docker</span>
-          <span class="chip"><span class="lvl"></span>Render</span>
+          <span class="chip">Git y GitHub</span>
+          <span class="chip">Docker</span>
         </div>
       </div>
       <div class="stack-group">
         <h3>Otros</h3>
         <div class="chips">
-          <span class="chip"><span class="lvl"></span>WordPress</span>
-          <span class="chip"><span class="lvl"></span>SEO off-page</span>
-          <span class="chip"><span class="lvl"></span>Google My Business</span>
+          <span class="chip">WordPress</span>
+          <span class="chip">SEO off-page</span>
+          <span class="chip">Google My Business</span>
         </div>
       </div>
     </section>
@@ -721,10 +786,9 @@
         </div>
         <p class="entry-sub">Empresa de venta de aspiradoras con servicio de marketing para otros negocios</p>
         <ul>
-          <!-- Si tienes cifras reales, añádelas aquí (nº de artículos publicados, enlaces creados, fichas GMB gestionadas). -->
-          <li>Gestión y publicación de contenido en blogs corporativos con WordPress</li>
-          <li>Creación de enlaces externos (link building) para estrategias de posicionamiento SEO</li>
-          <li>Gestión y optimización de fichas de Google My Business</li>
+          <li>Publiqué y gestioné contenidos en blogs corporativos con WordPress.</li>
+          <li>Creé enlaces externos (link building) para estrategias de posicionamiento SEO.</li>
+          <li>Gestioné y optimicé fichas de Google My Business.</li>
         </ul>
       </div>
     </section>
@@ -744,12 +808,7 @@
           <span class="entry-date">2018 – 2023</span>
         </div>
       </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Sololearn · fundamentos de programación y desarrollo web</span>
-          <span class="entry-date">Finalizado</span>
-        </div>
-      </div>
+      <p class="education-extra">Formación complementaria: Sololearn · fundamentos de programación y desarrollo web</p>
     </section>
 
     <section>
@@ -761,8 +820,7 @@
         </div>
         <div class="lang-item">
           <div class="lang-name">Inglés</div>
-          <!-- Cambia "básico" por tu nivel real (A2, B1, B2...) -->
-          <div class="lang-level">básico</div>
+          <div class="lang-level">B2</div>
         </div>
       </div>
     </section>
